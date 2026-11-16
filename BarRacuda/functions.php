@@ -1,4 +1,6 @@
 <?php
+    // Habilitar imágenes destacadas
+    add_theme_support( 'post-thumbnails' );
     
     function my_theme_scripts() {
         // Anexar la hoja de estilos principal
@@ -24,9 +26,6 @@
         wp_enqueue_script( 'popper-js' ); 
     }
     add_action('wp_enqueue_scripts', 'my_theme_scripts');
-
-    // Habilitar imágenes destacadas
-    add_theme_support( 'post-thumbnails' );
 
 
     /**
@@ -74,4 +73,37 @@
     return $page;
 }
 
+/**
+ * Limit the excerpt length depending on template
+ * @return custom number of words
+ */
+function custom_excerpt( $length ){
+    if( is_front_page() ){
+        return 20;
+    }
+    return 30;
+}
+add_filter( 'excerpt_length', 'custom_excerpt', 999 );
+
+
+
+// los widgets se registran en la zona de widgets en el functin.php (register_sidebar), se enganchan en el admin area
+
+/**
+ * Register the widget area in sidebars
+ */
+function my_theme_widget_area(){
+    $args = array(
+        'name' => 'Sidebar Widgets',
+        'id' => 'sidebar-calendar',
+        'description' => 'Sidebar widget area',
+        'before_widget'=> '<article class="widget>',
+        'after_widget' => '</article>',
+
+    );
     
+    register_sidebar($args);
+
+}
+
+add_action('widgets_init', 'my_theme_widget_area');

@@ -539,13 +539,19 @@
                             if($last_posts->have_posts()):
                                 while($last_posts->have_posts()):
                                     $last_posts->the_post();
+
+									if(has_post_thumbnail()){
+										$img_url=get_the_post_thumbnail_url();
+									} else{
+										$img_url=get_template_directory_uri()."/assets/images/default_post.png";
+									}
                         ?>
 
                                     <div class="col-md-4 post-item">
 
                                         <!-- Post-->
                                         <article class="post">
-                                            <div class="post-preview"><a href="<?php the_permalink(); ?>"><?php the_post_thumbnail(); ?></a></div>
+                                            <div class="post-preview"><a href="<?php the_permalink(); ?>"><img src="<?php echo esc_url($img_url); ?>" alt=""></a></div>
                                             <div class="post-wrapper">
                                                 <div class="post-header">
                                                     <h2 class="post-title display-1"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
