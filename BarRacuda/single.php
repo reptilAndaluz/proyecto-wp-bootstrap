@@ -1,10 +1,11 @@
-<?php
-    get_header();
+ <?php
+get_header();
 
-    if(has_post_thumbnail()){
-		$img_url=get_the_post_thumbnail_url();
-	} else{
-		$img_url=get_template_directory_uri()."/assets/images/default_post.png";
+    if (has_post_thumbnail()) {
+		$img_url = get_the_post_thumbnail_url();
+	} else {
+		$img_url = get_template_directory_uri().'/assets/images/com2.PNG';
+
 	}
 ?>
 
@@ -43,7 +44,7 @@
 					<!-- Brand-->
 					<div class="inner-header"><a class="inner-brand" href="index.html"><img class="brand-dark" src="assets/images/logo.png" width="74px" alt=""><img class="brand-light" src="assets/images/logo-light.png" width="74px" alt=""></a></div>
 					<!-- Navigation-->
-                     <?php get_template_part('nav'); ?>
+					<?php get_template_part('nav'); ?>
 				</div>
 			</div>
 		</header>
@@ -60,21 +61,21 @@
 								<div class="col-lg-8">
 									<!-- Post-->
 									<article class="post">
-										<div class="post-preview"><img src="<?php echo $img_url ?>" alt=""></div>
+										<div class="post-preview"><img src="<?php echo $img_url;?>" alt=""></div>
 										<div class="post-wrapper">
 											<div class="post-header">
-												<h1 class="post-title display-1"><?php the_title();?></h1>
+												<h1 class="post-title display-1"><?php the_title(); ?></h1>
 												<ul class="post-meta">
-													<li><?php the_time('F j, Y') ?></li>
-													<li>In <?php the_category(' & ');?></li>
-													<li><?php comments_number('No comments','1 comment','% comments');?></li>
+													<li><?php the_time('F j, Y'); ?></li>
+													<li>In <?php the_category(' & '); ?></li>
+													<li><?php comments_number('No Comments', '1 Comment', '% Comments'); ?></li>
 												</ul>
 											</div>
 											<div class="post-content">
 												<?php the_content(); ?>
 											</div>
 											<div class="post-footer">
-												<div class="post-tags"><?php the_tags('','',''); ?></div>
+												<div class="post-tags"><?php the_tags('' , '' , ''); ?></div>
 											</div>
 										</div>
 									</article>
@@ -165,6 +166,6 @@
 			<svg class="footer-circle" xmlns="http://www.w3.org/2000/svg" version="1.1" width="100%" height="100" viewbox="0 0 100 100" preserveaspectratio="none">
 				<path d="M0 100 C40 0 60 0 100 100 Z"></path>
 			</svg>
-<?php
-    get_footer();
+			<?php
+get_footer();
 ?>

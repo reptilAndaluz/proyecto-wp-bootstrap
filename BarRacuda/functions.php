@@ -1,6 +1,7 @@
 <?php
-    // Habilitar imágenes destacadas
-    add_theme_support( 'post-thumbnails' );
+
+//add theme support
+add_theme_support( 'post-thumbnails' );
     
     function my_theme_scripts() {
         // Anexar la hoja de estilos principal
@@ -27,83 +28,61 @@
     }
     add_action('wp_enqueue_scripts', 'my_theme_scripts');
 
-
     /**
-     * funcion para obetener url de las template terciarias, obteniendo el id
-     */
-
-    // Bucle predeterminado
-
-    /*function (){
-        if(have_post()):
-            while(have_post()):
-                the_post();
-            endwhile;
-        else:
-            echo "No posts published yet";
-        endif;
-    }*/
-    
-/**
- * Retrieve a page object giving its title
- * @param $title String page title
- * @return $page Object Page object
- */
+    * Retrieve a page object giving its title
+    * @param $title    String  Page title
+    * @return $page    object  Page object
+    */
 
     function get_page_object( $title ){
-    $args = array(
-        'title'          => $title,          // Page title
-        'post_type'      => 'page',          // Only pages type post
-        'posts_per_page' => 1,               
-        'post_status'    => 'publish',       // Only the published pages
-    );
 
-    $query = new WP_Query( $args );
+        $args = array(
+            'title' => $title,       // Page title
+            'post_type' => 'page',   // Only pages type post
+            'post_per_page' => 1,    // Only one tupla
+            'post-status' => 'publish', // Only the published pages
+        );
 
-    if ( !empty( $query->post ) ):
-        $page = $query->post;
-    
-    else:
-        $page = null;
-    endif;
+        $query = new WP_Query( $args );
 
-    
-    wp_reset_postdata();
+        if ( !empty($query->post) ) {
+            $page = $query->post;
+        } else {
+            $page = numll;
+        }
 
-    return $page;
-}
-
-/**
- * Limit the excerpt length depending on template
- * @return custom number of words
- */
-function custom_excerpt( $length ){
-    if( is_front_page() ){
-        return 20;
+        return $page;
     }
-    return 30;
+
+    /*
+    *Limit the excerpt length depending on template
+    * @return custom number of words
+    */
+
+    function custom_excerpt(){
+        if (is_front_page()){
+            return 20;
+        }
+
+        return 30;
+
 }
-add_filter( 'excerpt_length', 'custom_excerpt', 999 );
+    add_filter('excerpt_length', 'custom_excerpt');
 
+    /*
+    *  Register the widget area in sidebar
+    */
 
+    function my_theme_widget_area(){
+        $args = array(
+            'name' => 'Sidebar Widget' ,
+            'id' => 'sidebar-widget', /* valor del atributo id de la caja que crea wp para el widget*/
+            'description' => 'Widget area for the sidebar',
+            'before_widget' => '<article class="widget">',
+            'after_widget' => '</article>',
+        );
+        register_sidebar( $args );
 
-// los widgets se registran en la zona de widgets en el functin.php (register_sidebar), se enganchan en el admin area
-
-/**
- * Register the widget area in sidebars
- */
-function my_theme_widget_area(){
-    $args = array(
-        'name' => 'Sidebar Widgets',
-        'id' => 'sidebar-calendar',
-        'description' => 'Sidebar widget area',
-        'before_widget'=> '<article class="widget>',
-        'after_widget' => '</article>',
-
-    );
+    }
+    add_action('widgets_init' , 'my_theme_widget_area');
     
-    register_sidebar($args);
-
-}
-
-add_action('widgets_init', 'my_theme_widget_area');

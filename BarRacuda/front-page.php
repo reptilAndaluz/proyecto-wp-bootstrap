@@ -39,7 +39,10 @@
 					<!-- Brand-->
 					<div class="inner-header"><a class="inner-brand" href="index.html"><img class="brand-dark" src="<?php echo bloginfo('template_directory'); ?>/assets/images/logo.png" width="74px" alt=""><img class="brand-light" src="<?php echo bloginfo('template_directory'); ?>/assets/images/logo-light.png" width="74px" alt=""></a></div>
 					<!-- Navigation-->
-					<?php get_template_part('nav');?>
+					<?php
+                        get_template_part('nav');
+                    ?>
+				</div>
 			</div>
 		</header>
 		<!-- Header end-->
@@ -518,7 +521,7 @@
 					<div class="row">
 						<div class="col-md-6 m-auto text-center">
 							<p class="subtitle">From the blog</p>
-							<h1 class="display-1">Our Last Posts</h1>
+							<h1 class="display-1">Our Last Post</h1>
 							<p class="lead">See how your users experience your website in realtime or view <br/> trends to see any changes in performance over time.</p>
 							<div class="divider-border"></div>
 						</div>
@@ -530,8 +533,8 @@
 					</div>
 					<div class="row appear-childer blog-grid">
 
-                        <!--Empieza bucle-->
-                        <?php
+                        <!--COMIENZA EL BUCLE-->
+						 <?php
                             $args = array(
                                 'posts_per_page' => 3,
                             );
@@ -540,18 +543,22 @@
                                 while($last_posts->have_posts()):
                                     $last_posts->the_post();
 
-									if(has_post_thumbnail()){
-										$img_url=get_the_post_thumbnail_url();
-									} else{
-										$img_url=get_template_directory_uri()."/assets/images/default_post.png";
+									if (has_post_thumbnail()) {
+										$img_url = get_the_post_thumbnail_url();
+
+									} else {
+										$img_url = get_template_directory_uri().'/assets/images/com2.PNG';
+
 									}
+
+								
                         ?>
 
                                     <div class="col-md-4 post-item">
 
                                         <!-- Post-->
                                         <article class="post">
-                                            <div class="post-preview"><a href="<?php the_permalink(); ?>"><img src="<?php echo esc_url($img_url); ?>" alt=""></a></div>
+                                            <div class="post-preview"><a href="<?php the_permalink(); ?>"><img src="<?php echo $img_url; ?>" alt="<?php the_title(); ?>"></a></div>
                                             <div class="post-wrapper">
                                                 <div class="post-header">
                                                     <h2 class="post-title display-1"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
@@ -565,14 +572,16 @@
                                         <!-- Post end-->
                                     </div>
 
-                        <!--Termina bucle-->
+
+                        <!--TERMINA EL BUCLE-->
                         <?php
                                 endwhile;
-                                wp_reset_postdata();
                             else:
                                 echo "No posts published yet...";
                             endif;
+                        
                         ?>
+
 					</div>
 					<div class="row">
 						<div class="col-md-12">
@@ -600,5 +609,3 @@
     // Aquí tenemos que anexar footer.php
     get_footer();
 ?>
-
-		
