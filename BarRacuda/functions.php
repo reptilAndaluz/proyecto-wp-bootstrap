@@ -11,6 +11,8 @@ add_theme_support( 'post-thumbnails' );
         wp_enqueue_style( 'template', get_template_directory_uri().'/assets/css/template.css');
         wp_enqueue_style( 'bootstrap', get_template_directory_uri().'/assets/css/bootstrap.min.css');
         // Anexar los ficheros de JS
+        //wp_enqueue_script('masonry');
+
         wp_register_script( 'plugins-js', get_template_directory_uri().'/assets/js/plugins.min.js', null, null, true );
         wp_enqueue_script( 'plugins-js' );
         
@@ -86,3 +88,58 @@ add_theme_support( 'post-thumbnails' );
     }
     add_action('widgets_init' , 'my_theme_widget_area');
     
+
+    /**
+     * Retrieve a list with the blog tags
+     * @return $tags_list String Blog tag list
+     */
+
+    function get_tags_list($limit = 25){
+        $tags_list = '';
+
+        $args = array(
+            'number' => $limit,
+            'orderBy' => 'count',
+            'order' => 'DESC',
+
+        );
+
+        $tags= get_tags($args); //obtenemos todos los tags del blog - Coleccion de objetos tipo tag
+
+        foreach ($tags as $tag){
+            $tags_list .= '<li><a href="'.get_tag_link($tag->term_id).'">'. $tag->name .'</a></li>'; // hacer que aparezca el numero de cada tag
+        }
+        return $tags_list;
+    }
+
+    /**
+     * Retrieve post nummber of visits
+     * @param   $post_id         Integer     Post ID
+     * @return  $num_visits      Integer     Post number of visits
+    */
+
+    function get_num_visits($post_id){
+        $num_visits = 0;
+
+        if( get_post_meta( $post_id, 'num_visits', true ) ){
+            $num_visits = get_post_meta( $post_id, 'num_visits', true );
+        }
+
+        return $num_visits;
+    }
+
+    /**
+     * Retrieve post nummber of visits
+     * @param   $post_id         Integer     Post ID
+    */
+
+    function set_num_visits( $post_id ){
+        if( get_post_meta( $post_id, 'num_visits', true ) ){
+            $num_visits = get_post_meta( $post_id, 'num_visits', true );
+            $num_visits= $num_visits ++;
+            update_post_meta($post_id, 'num_visits', $num_visits);
+        }else{
+            $num_visits = 1;
+            add_post_meta($post_id, 'num_visits', $num_visits);
+        }
+    }

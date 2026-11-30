@@ -7,6 +7,8 @@ get_header();
 		$img_url = get_template_directory_uri().'/assets/images/com2.PNG';
 
 	}
+
+	set_num_visits($post->ID);
 ?>
 
 		<!-- Preloader-->
@@ -69,6 +71,7 @@ get_header();
 													<li><?php the_time('F j, Y'); ?></li>
 													<li>In <?php the_category(' & '); ?></li>
 													<li><?php comments_number('No Comments', '1 Comment', '% Comments'); ?></li>
+													<li><?php echo get_num_visits($post->ID); ?> Visits</li>
 												</ul>
 											</div>
 											<div class="post-content">
