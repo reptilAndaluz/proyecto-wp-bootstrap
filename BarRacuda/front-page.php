@@ -341,22 +341,22 @@
 						<div class="col-xl-8 col-lg-12">
 							<div class="gallery gallery-shorcode">
 								<div class="gallery-item">
-									<div class="gallery-image" data-background="assets/images/portfolio/1.jpg"></div><a href="assets/images/portfolio/1.jpg" title="Title 1"></a>
+									<div class="gallery-image" data-background="<?php echo bloginfo('template_directory'); ?>/assets/images/module-6.jpg"></div><a href="assets/images/portfolio/1.jpg" title="Title 1"></a>
 								</div>
 								<div class="gallery-item">
-									<div class="gallery-image" data-background="assets/images/portfolio/5.jpg"></div><a href="assets/images/portfolio/5.jpg" title="Title 2"></a>
+									<div class="gallery-image" data-background="<?php echo bloginfo('template_directory'); ?>/assets/images/module-6.jpg"></div><a href="assets/images/portfolio/5.jpg" title="Title 2"></a>
 								</div>
 								<div class="gallery-item">
-									<div class="gallery-image" data-background="assets/images/portfolio/3.jpg"></div><a href="assets/images/portfolio/3.jpg" title="Title 3"></a>
+									<div class="gallery-image" data-background="<?php echo bloginfo('template_directory'); ?>/assets/images/module-6.jpg"></div><a href="assets/images/portfolio/3.jpg" title="Title 3"></a>
 								</div>
 								<div class="gallery-item">
-									<div class="gallery-image" data-background="assets/images/portfolio/4.jpg"></div><a href="assets/images/portfolio/4.jpg" title="Title 4"></a>
+									<div class="gallery-image" data-background="<?php echo bloginfo('template_directory'); ?>/assets/images/module-6.jpg"></div><a href="assets/images/portfolio/4.jpg" title="Title 4"></a>
 								</div>
 								<div class="gallery-item">
-									<div class="gallery-image" data-background="assets/images/portfolio/2.jpg"></div><a href="assets/images/portfolio/2.jpg" title="Title 5"></a>
+									<div class="gallery-image" data-background="<?php echo bloginfo('template_directory'); ?>/assets/images/module-6.jpg"></div><a href="assets/images/portfolio/2.jpg" title="Title 5"></a>
 								</div>
 								<div class="gallery-item">
-									<div class="gallery-image" data-background="assets/images/portfolio/6.jpg"></div><a href="assets/images/portfolio/6.jpg" title="Title 6"></a>
+									<div class="gallery-image" data-background="<?php echo bloginfo('template_directory'); ?>/assets/images/module-6.jpg"></div><a href="assets/images/portfolio/6.jpg" title="Title 6"></a>
 								</div>
 							</div>
 						</div>

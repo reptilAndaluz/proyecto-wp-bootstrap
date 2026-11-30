@@ -1,6 +1,21 @@
 .no-vineta{
     list-style: none;
 }
-.display-1{
+.post-title .display{
     font-size: 3rem !important;
+}
+
+.accent{
+    color: rgb(255, 190, 100) !important; 
+}
+
+.bordered{
+    border: 1px solid rgba(181, 181, 181, .8);
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+ul.last-entries{
+    list-style: none;
+
 }
