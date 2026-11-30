@@ -179,3 +179,35 @@ Los errores se guardan en el log de WordPress sin mostrarse en pantalla. Vuelve 
 - `.env` está en el `.gitignore`; solo se versiona `.env.example`.
 - Antes de cada commit, comprueba con `git status` que no aparecen `.env`, archivos `.zip` ni volcados `.sql`.
 - Mensajes de commit en formato `tipo(ámbito): descripción`, por ejemplo `feat(barracuda): añadir plantilla de página NEWS`.
+
+# plugins
+
+ un plugin va a contener shortcodes, cpt (custom post type) que contenga los ingredientes, los utensilios, el tiempo de relización, etc; 
+
+ # Custom Post Type
+
+- Todos los datos de un post
+- metadatos relacionados al post
+
+## plugins
+
+Se almacenan en wp-content/plugins/ por carpetas individuales para cada plugin
+
+arquismet -> un bloqueador de span
+
+
+Para que wordpress sepa que cosa es un plugin hay que meter en el php una cabecera de comentarios, con los datos de información del plugin
+
+
+encapsular el codigo php en una clase, en forma de metodo de una clase
+
+```class Recipes{
+    function __construct(){
+        //inicializar los shortcodes
+
+    }
+
+    function execute_actions(){
+        //ejecuta acciones
+    }
+}```
