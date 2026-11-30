@@ -10,6 +10,7 @@ add_theme_support( 'post-thumbnails' );
         wp_enqueue_style( 'plugins', get_template_directory_uri().'/assets/css/plugins.min.css');
         wp_enqueue_style( 'template', get_template_directory_uri().'/assets/css/template.css');
         wp_enqueue_style( 'bootstrap', get_template_directory_uri().'/assets/css/bootstrap.min.css');
+        wp_enqueue_style('dashicons'); // set de iconos de wordpress
         // Anexar los ficheros de JS
         //wp_enqueue_script('masonry');
 
