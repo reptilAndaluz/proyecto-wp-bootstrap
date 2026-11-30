@@ -32,6 +32,7 @@ services:
       # La bandera :z reescribe las etiquetas SELinux para que el contenedor pueda leer los temas
       - ./mi-tema-bootstrap:/var/www/html/wp-content/themes/mi-tema-bootstrap:z
       - ./BarRacuda:/var/www/html/wp-content/themes/BarRacuda:z
+      - ./burgosrecipes:/var/www/html/wp-content/plugins/burgosrecipes
     restart: unless-stopped
 
 # Volumen persistente de MariaDB
